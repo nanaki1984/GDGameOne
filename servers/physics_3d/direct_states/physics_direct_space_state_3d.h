@@ -62,6 +62,8 @@ private:
 	bool _collide_shape_into(RequiredParam<PhysicsShapeQueryParameters3D> p_shape_query, RequiredParam<PhysicsCollideShapeResult3D> p_result);
 	bool _get_rest_info_into(RequiredParam<PhysicsShapeQueryParameters3D> p_shape_query, RequiredParam<PhysicsGetRestInfoResult3D> p_result);
 
+	Vector3 _get_closest_point_to_object_volume(RequiredParam<class CollisionObject3D> p_object, const Vector3 &p_point);
+
 	bool _cast_ray(RequiredParam<PhysicsRayQueryParameters3D> p_ray_query, RequiredParam<PhysicsCastResult3D> p_result);
 	bool _cast_shape(RequiredParam<PhysicsShapeQueryParameters3D> p_shape_query, RequiredParam<PhysicsCastResult3D> p_result);
 

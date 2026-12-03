@@ -32,6 +32,7 @@
 
 #include "core/object/class_db.h"
 #include "core/variant/typed_array.h"
+#include "scene/3d/physics/collision_object_3d.h"
 
 Dictionary PhysicsDirectSpaceState3D::_intersect_ray(RequiredParam<PhysicsRayQueryParameters3D> p_ray_query) {
 	EXTRACT_PARAM_OR_FAIL_V(ray_query, p_ray_query, Dictionary());
@@ -203,6 +204,12 @@ bool PhysicsDirectSpaceState3D::_get_rest_info_into(RequiredParam<PhysicsShapeQu
 	return rest_info(shape_query->get_parameters(), &result->result);
 }
 
+Vector3 PhysicsDirectSpaceState3D::_get_closest_point_to_object_volume(RequiredParam<CollisionObject3D> p_object, const Vector3 &p_point) {
+	EXTRACT_PARAM_OR_FAIL_V(object, p_object, Vector3());
+
+	return get_closest_point_to_object_volume(object->get_rid(), p_point);
+}
+
 bool PhysicsDirectSpaceState3D::_cast_ray(RequiredParam<PhysicsRayQueryParameters3D> p_ray_query, RequiredParam<PhysicsCastResult3D> p_result) {
 	EXTRACT_PARAM_OR_FAIL_V(ray_query, p_ray_query, false);
 	EXTRACT_PARAM_OR_FAIL_V(result, p_result, false);
@@ -238,6 +245,8 @@ void PhysicsDirectSpaceState3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("cast_motion_into", "parameters", "result"), &PhysicsDirectSpaceState3D::_cast_motion_into);
 	ClassDB::bind_method(D_METHOD("collide_shape_into", "parameters", "result"), &PhysicsDirectSpaceState3D::_collide_shape_into);
 	ClassDB::bind_method(D_METHOD("get_rest_info_into", "parameters", "result"), &PhysicsDirectSpaceState3D::_get_rest_info_into);
+
+	ClassDB::bind_method(D_METHOD("get_closest_point_to_object_volume", "object", "point"), &PhysicsDirectSpaceState3D::_get_closest_point_to_object_volume);
 
 	ClassDB::bind_method(D_METHOD("cast_ray", "parameters", "result"), &PhysicsDirectSpaceState3D::_cast_ray);
 	ClassDB::bind_method(D_METHOD("cast_shape", "parameters", "result"), &PhysicsDirectSpaceState3D::_cast_shape);
